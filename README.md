@@ -18,8 +18,7 @@ Al hacer clic, el botón y el texto desaparecen con una animación de **estrella
 
 ## 🖥️ Vista previa
 
-![Demo](https://github.com/tuusuario/RBStudio-NeonStarButton/blob/main/preview.gif)  
-*(Agrega una captura o GIF de demostración aquí si deseas)*
+https://imgur.com/YrOvfMh
 
 ---
 

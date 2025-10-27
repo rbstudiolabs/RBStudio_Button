@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap');
+
+html, body { height: 100%; margin: 0; }
+body {
+  background: #0b0f10;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+  color: #fff;
+  position: relative;
+}
+
+/* Fondo difuminado */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -10%;
+  background:
+    radial-gradient(30% 30% at 20% 25%, rgba(255,255,255,0.08), transparent 60%),
+    radial-gradient(25% 25% at 80% 30%, rgba(255,255,255,0.06), transparent 60%),
+    radial-gradient(35% 35% at 40% 80%, rgba(255,255,255,0.05), transparent 60%);
+  filter: blur(60px);
+  opacity: .8;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Centrar botón + texto */
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  z-index: 1;
+}
+
+/* Botón original RBStudio */
+.rb-btn {
+  position: relative;
+  padding: 1rem 2.5rem;
+  color: #fff;
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50px;
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  box-shadow: 0 0 20px rgba(0, 255, 204, 0.2);
+  z-index: 1;
+}
+
+.rb-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(0,255,204,0.3), transparent);
+  transition: all 0.6s ease;
+}
+
+.rb-btn:hover::before {
+  left: 100%;
+}
+
+.rb-btn:hover {
+  box-shadow: 0 0 25px rgba(0, 255, 204, 0.5);
+  transform: scale(1.05);
+}
+
+/* Texto RBStudio debajo del botón */
+.rb-tag {
+  position: static;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 1px;
+  z-index: 1;
+}
+
+/* Desvanecer botón y texto */
+.rb-btn.fade, .rb-tag.fade {
+  animation: btnFade .6s ease forwards;
+}
+
+@keyframes btnFade {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0.9); opacity: 0; }
+}
+
+/* Estrellas */
+.star {
+  position: fixed;
+  width: var(--s, 10px);
+  height: var(--s, 10px);
+  left: 0; top: 0;
+  pointer-events: none;
+  opacity: 0;
+  filter: drop-shadow(0 0 6px rgba(255,255,255,0.9));
+  z-index: 2;
+}
+
+.star::before,
+.star::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, #fff, #fff);
+  border-radius: 2px;
+}
+
+.star::before { transform: rotate(45deg); }
+.star::after  { transform: rotate(-45deg); }
+
+.star.shoot {
+  animation: starExplode var(--dur, 900ms) ease-out forwards;
+  transform: translate(var(--x, 0px), var(--y, 0px)) scale(var(--scale, 1));
+}
+
+@keyframes starExplode {
+  0%   { opacity: 1; transform: translate(0,0) scale(1) rotate(0deg); }
+  70%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0.6) rotate(var(--rot, 180deg)); }
+}
